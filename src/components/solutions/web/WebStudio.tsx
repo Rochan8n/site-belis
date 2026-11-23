@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { ArrowDown, Check } from "lucide-react";
 import { WebPortfolio } from "./WebPortfolio";
+import { webProjects } from "./webPortfolioData";
 import { WebContact } from "./WebContact";
 import { WebNovemberOffer } from "./WebNovemberOffer";
 import { WebBlob, WebBlobMotion, WebBlobToggle } from "./WebBlobs";
@@ -31,6 +33,7 @@ const faqs = [
 ] as const;
 
 export function WebStudio() {
+  const featuredProject = webProjects[0];
   return (
     <WebBlobMotion className={styles.page}>
       <section className={`${styles.section} ${styles.dark} ${styles.grid} ${styles.hero} ${styles.salesHero}`}>
@@ -38,17 +41,21 @@ export function WebStudio() {
         <div className={styles.heroHead}>
           <span className={`${styles.eyebrow} ${styles.eyebrowGreen}`}>BELIS · Criação de sites para empresas</span>
           <h1 className={`${styles.h} ${styles.hHero} ${styles.salesTitle}`}>
-            Um site profissional.<br /><span className={styles.accent}>Um caminho claro até você.</span>
+            Site institucional<br /><span className={styles.accent}>sob medida.</span>
           </h1>
+          <div className={styles.heroActions}>
+            <WebContact placement="hero" className={styles.ctaBtn}>Pedir orçamento no WhatsApp <i aria-hidden="true">↗</i></WebContact>
+            <a className={styles.portfolioJump} href="#portfolio">
+              <Image src={featuredProject.image} alt="" width={96} height={54} className={styles.projectThumb} />
+              <span>Ver {featuredProject.name} no portfólio</span>
+              <ArrowDown size={18} aria-hidden="true" />
+            </a>
+          </div>
+          <WebNovemberOffer />
           <p className={styles.lede}>
             Apresente sua empresa, mostre seus serviços e facilite pedidos de orçamento.
             Criamos sites institucionais e landing pages sob medida, com atendimento direto e remoto para todo o Brasil.
           </p>
-          <WebNovemberOffer />
-          <div className={styles.heroActions}>
-            <WebContact placement="hero" className={styles.ctaBtn}>Pedir orçamento no WhatsApp <i aria-hidden="true">↗</i></WebContact>
-            <a className={styles.portfolioJump} href="#portfolio">Ver sites que criamos <ArrowDown size={18} aria-hidden="true" /></a>
-          </div>
           <p className={styles.contactHint}>Envie seu segmento e o que precisa. Proposta sem compromisso.</p>
         </div>
         <div className={styles.heroFoot}>

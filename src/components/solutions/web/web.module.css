@@ -188,6 +188,13 @@
   text-underline-offset: 6px;
 }
 
+.projectThumb {
+  width: 72px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+}
 .portfolioJump:hover {
   color: var(--green);
 }
@@ -639,7 +646,10 @@
   .salesClosing > .h { max-width: 68%; }
 }
 @media (max-width: 700px) {
-  .salesHero .heroHead > .eyebrow { max-width: 52%; min-height: 70px; line-height: 1.7; }
+  .salesHero .heroHead { gap: 18px; }
+  .salesHero .heroHead > .eyebrow { max-width: 60%; line-height: 1.55; }
+  .salesHero .heroActions { flex-direction: column; align-items: flex-start; }
+  .salesHero .portfolioJump { align-self: flex-start; }
   .salesHero .heroFoot { gap: 12px 24px; }
   .salesClosing { padding-bottom: 150px; }
 }
