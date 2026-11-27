@@ -24,7 +24,7 @@ const steps = [
 ] as const;
 
 const faqs = [
-  ["Quanto custa criar um site?", "O valor depende da quantidade de páginas, conteúdo e funcionalidades. Conte o que precisa pelo WhatsApp para receber uma proposta com escopo e investimento definidos."],
+  ["Quanto custa criar um site?", "Sites institucionais a partir de R$ 1.500. O valor final depende da quantidade de páginas, do conteúdo e das funcionalidades. Conte o que precisa pelo WhatsApp para receber uma proposta com escopo e investimento definidos."],
   ["Quanto tempo leva?", "Um site institucional costuma levar cerca de três semanas. O prazo final depende do escopo, do envio dos materiais e das aprovações, e fica definido na proposta."],
   ["Vocês atendem empresas de qualquer cidade?", "Sim. O atendimento e as etapas do projeto podem ser feitos remotamente para empresas de todo o Brasil."],
   ["Já tenho site. Preciso começar do zero?", "Podemos avaliar o site atual e indicar o que vale manter ou refazer. Envie o endereço e explique o que não está funcionando para seu negócio."],
@@ -43,6 +43,7 @@ export function WebStudio() {
           <h1 className={`${styles.h} ${styles.hHero} ${styles.salesTitle}`}>
             Site institucional<br /><span className={styles.accent}>sob medida.</span>
           </h1>
+          <p className={styles.startingPrice}>A partir de <strong>R$ 1.500</strong></p>
           <div className={styles.heroActions}>
             <WebContact placement="hero" className={styles.ctaBtn}>Pedir orçamento no WhatsApp <i aria-hidden="true">↗</i></WebContact>
             <a className={styles.portfolioJump} href="#portfolio">
