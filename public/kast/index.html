@@ -7,7 +7,7 @@
   <meta name="description" content="Um convite à KAST para ser a patrocinadora principal do Porsche de Vitor Hugo na Sprint Trophy 2027.">
   <title>KAST no grid. — Vitor Hugo na Porsche Cup</title>
   <link rel="icon" href="/kast/assets/kast-icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/kast/assets/hero.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="/kast/assets/hero-black.webp" as="image" fetchpriority="high">
   <link rel="preload" href="/kast/assets/instrument.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/kast/assets/site.css">
   <script defer src="/kast/assets/site.js"></script>
@@ -23,7 +23,7 @@
 </header>
 <main>
   <section id="inicio" class="slide hero dark" aria-labelledby="hero-title">
-    <img class="hero-art" src="/kast/assets/hero.webp" alt="Estudo do Porsche 911 GT3 Cup branco com a marca KAST preta, em pista." width="1672" height="941" fetchpriority="high">
+    <img class="hero-art" src="/kast/assets/hero-black.webp" alt="Estudo do Porsche 911 GT3 Cup preto com a marca KAST branca, em pista." width="1672" height="941" fetchpriority="high">
     <div class="hero-shade"></div>
     <div class="hero-copy"><p class="kicker"><i></i> Porsche Sprint Trophy 2027</p>
     <h1 id="hero-title">KAST<br>no grid<span>.</span></h1>
@@ -32,29 +32,43 @@
     <div class="hero-caption"><a href="#carro" class="down" aria-label="Rolar para o estudo de pintura">↓</a><span>911 GT3 Cup <em>/</em> Estudo visual</span></div>
   </section>
 
-  <section id="carro" class="slide showroom light" data-angle="profile" aria-labelledby="design-title">
-    <header class="section-heading"><div><p class="kicker">Design do carro</p><h2 id="design-title">O Porsche da KAST<span>.</span></h2></div><p>Carroceria branca. Marca em preto. <br>Explore a pintura do 911 GT3 Cup.</p></header>
+  <section id="carro" class="slide showroom light" data-angle="profile" data-paint="black" aria-labelledby="design-title">
+    <header class="section-heading"><div><p class="kicker">Design do carro</p><h2 id="design-title">O Porsche da KAST<span>.</span></h2></div><p>Carroceria preta, assinatura KAST em branco. <br>Explore a pintura do 911 GT3 Cup.</p></header>
     <div class="show-stage">
-      <figure class="car-studio"><img class="profile" src="/kast/assets/livery.webp" alt="Perfil do Porsche com o logotipo preto KAST na porta." width="1672" height="941"><img class="hood" src="/kast/assets/hood.webp" alt="Detalhe do logotipo KAST no capô." width="1672" height="941" loading="lazy"></figure>
+      <figure id="car-paint" class="car-studio"><img class="profile" data-car-image="profile" src="/kast/assets/livery-black.webp" alt="Perfil do Porsche preto com o logotipo branco KAST na porta." width="1671" height="941"><img class="hood" data-car-image="hood" aria-hidden="true" src="/kast/assets/hood-black.webp" alt="Detalhe da assinatura KAST branca no capô preto." width="1672" height="941" loading="lazy"><img class="white-profile" data-car-image="white" aria-hidden="true" src="/kast/assets/livery.webp" alt="Pintura alternativa em branco, com a marca KAST preta na porta do Porsche." width="1672" height="941" loading="lazy"></figure>
       <div class="studio-plaque"><span>911</span><small>GT3 CUP / 991.2</small></div>
       <div class="show-controls" role="group" aria-label="Vistas e filme do carro"><button type="button" data-view="profile" aria-pressed="true">Perfil</button><button type="button" data-view="hood" aria-pressed="false">Capô</button><button type="button" data-film>Ver filme do carro <span aria-hidden="true">▸</span></button></div>
     </div>
-    <div class="image-legend"><span>Estudo de pintura · Vitor Hugo × KAST</span><span>Aplicação sujeita às áreas reservadas pela categoria.</span></div>
+    <div class="image-legend"><span>Estudo de pintura · Vitor Hugo × KAST</span><button class="paint-switch" data-white-paint type="button" aria-controls="car-paint" aria-pressed="false" hidden>Ver pintura branca</button><span>Aplicação sujeita às áreas reservadas pela categoria.</span></div>
   </section>
 
   <section id="conexao" class="slide connection dark" aria-labelledby="connection-title">
-    <div class="connection-text"><p class="kicker"><i></i> Canal VHD · Novembro de 2025</p><h2 id="connection-title">A KAST já estava<br>no Canal VHD.</h2>
-      <p>Vitor Hugo apresentou o cartão KAST no YouTube em 2025. Na temporada de 2027, a ideia é mostrar como ele usa stablecoins nas viagens de corrida, do hotel ao restaurante.</p>
-      <a class="text-link" href="https://www.youtube.com/watch?v=gY_xKnNQTx4" target="_blank" rel="noopener">Assistir ao vídeo original <span>↗</span></a>
+    <div class="connection-text"><p class="kicker"><i></i> Vitor Hugo × KAST · 2025</p><h2 id="connection-title">A KAST já estava<br>na carteira dele.</h2>
+      <p>Antes da proposta, Vitor já contava como usava o cartão KAST fora do Brasil. Em 2027, a ideia é levar essa conversa às viagens de corrida, do hotel ao restaurante.</p>
+      <ul class="connection-stops" aria-label="Registros no Canal VHD">
+        <li><a href="https://www.youtube.com/watch?v=9Yrwfd-M4p8&amp;t=539s" target="_blank" rel="noopener"><b>Estados Unidos</b><span>Em fevereiro, recomendou o cartão que usava na viagem de motorhome.</span><i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://www.youtube.com/watch?v=gY_xKnNQTx4&amp;t=741s" target="_blank" rel="noopener"><b>Singapura</b><span>Contou aos inscritos que usou o cartão durante a viagem.</span><i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://www.youtube.com/watch?v=5IrOChjh6Oc&amp;t=168s" target="_blank" rel="noopener"><b>São Paulo</b><span>Mostrou o estande da KAST na Blockchain Conference Brasil.</span><i aria-hidden="true">↗</i></a></li>
+      </ul>
     </div>
     <div class="card-display"><div class="card-holder" data-kast-card data-card-script="/kast/assets/kast-card.js" tabindex="0" role="group" aria-label="Cartão KAST X em 3D. Arraste ou use as setas para girar."><img src="/kast/assets/card.webp" alt="Cartão preto KAST X Visa Infinite." width="800" height="503" loading="lazy"></div><div class="card-caption"><b>KAST X</b><span class="interaction-hint">Arraste para girar ↔</span></div></div>
   </section>
 
   <section id="piloto" class="slide driver light" aria-labelledby="driver-title">
-    <figure><img src="/kast/assets/driver.webp" alt="Vitor Hugo segurando um volante de competição nos boxes." width="1650" height="1238" loading="lazy"><figcaption>Vitor Hugo Dias · Arquivo pessoal</figcaption></figure>
+    <figure><img src="/kast/assets/driver-kast.webp" alt="Vitor Hugo de macacão preto com a marca KAST no peito e um capacete branco sob o braço." width="1122" height="1402" loading="lazy"><figcaption>Vitor Hugo Dias · Retrato conceitual para a temporada 2027</figcaption></figure>
     <div class="driver-copy"><p class="kicker">O piloto e criador do Canal VHD</p><h2 id="driver-title">Vitor Hugo<br>Dias<span>.</span></h2>
-      <p class="standfirst">Piloto de helicóptero e de automóvel. Empreendedor, pai e criador de conteúdo.</p>
-      <p>Em 2017, Vitor Hugo já filmava a rotina de quem pilota. Hoje, entre um voo e uma corrida, fala de cripto, ações, relógios, gastronomia e viagens em família.</p>
+      <p class="standfirst">Antes das pistas, Vitor Hugo já levava o público para dentro da cabine. Piloto e instrutor, somava 1.200 horas de voo só no Robinson R66.</p>
+      <p>Fez o curso de segurança do R66 na fábrica da Robinson em 2012 e 2014. Em 2016, já filmava sua rotina. Em 2019, mostrou o Bell 505 em voo em Atlanta e São Paulo.</p>
+      <p>Em 2020, cobriu a Heli-Expo na Califórnia como enviado especial da <cite>Flap Internacional</cite>. Em 2022, o podcast <cite>O Jogo Virou</cite> apresentou o VHD como o maior canal de helicópteros do mundo.</p>
+      <p>Vitor fala de cripto, ações, relógios e viagens em família. Com o VHD Voando Baixo, os carros ganharam um canal próprio. Na Porsche Cup, ele quer mostrar a corrida do banco do piloto.</p>
+      <details class="driver-sources"><summary>Registros da trajetória</summary><ul>
+        <li><a href="https://www.flapinternational.com.br/wp-content/uploads/2023/04/Revista-Flap-Internacional-Edicao-537.pdf#page=5" target="_blank" rel="noopener">1.200 horas no R66 · Flap Internacional ↗</a></li>
+        <li><a href="https://www.youtube.com/watch?v=7EuOHFAfeus" target="_blank" rel="noopener">Treinamentos na Robinson · Canal VHD ↗</a></li>
+        <li><a href="https://www.youtube.com/watch?v=8miZyhEW3Y0" target="_blank" rel="noopener">Rotina de piloto em 2016 · Canal VHD ↗</a></li>
+        <li><a href="https://www.youtube.com/watch?v=zdbtH8V9RSI" target="_blank" rel="noopener">Voos com o Bell 505 · Canal VHD ↗</a></li>
+        <li><a href="https://www.youtube.com/watch?v=VvdkEwW0Its" target="_blank" rel="noopener">Reconhecimento do canal · O Jogo Virou, 2022 ↗</a></li>
+        <li><a href="https://play.google.com/store/books/details/Grupo_Editorial_Spagat_Flap_Internacional_Ed_569?id=hR94EQAAQBAJ" target="_blank" rel="noopener">Enviado especial em Anaheim · Flap Internacional ↗</a></li>
+      </ul></details>
       <div class="partner-list"><small>Marcas com quem Vitor Hugo já trabalhou</small><b>Honda · Volkswagen · Renault<br>UOL Carros · Avenue</b></div>
     </div>
   </section>
@@ -81,12 +95,12 @@
   </section>
 
   <section id="conteudo" class="slide content light" aria-labelledby="content-title">
-    <div class="content-head"><p class="kicker">Plano de conteúdo</p><h2 id="content-title">Da viagem<br>à bandeirada<span>.</span></h2>
-    <div class="content-image"><img src="/kast/assets/flight.webp" alt="Vista da cabine de um helicóptero no arquivo de Vitor Hugo." width="1280" height="960" loading="lazy"></div></div>
+    <div class="content-head"><p class="kicker">Plano de conteúdo · 100 entregas na temporada</p><h2 id="content-title">Da viagem<br>à bandeirada<span>.</span></h2>
+    <figure class="content-image"><img src="/kast/assets/flight-vitor.webp" alt="Vitor Hugo na cabine de um helicóptero, em retrato conceitual." width="1440" height="1080" loading="lazy"><figcaption>Vitor Hugo na cabine · Imagem conceitual</figcaption></figure></div>
     <div class="deliverables">
-      <div><b>05</b><section><h3>Episódios no YouTube</h3><p>Uma história por etapa, da preparação ao que decidiu a corrida.</p></section></div>
-      <div><b>10</b><section><h3>Reels no Instagram</h3><p>Dois por etapa, com a pintura, os bastidores e os melhores momentos.</p></section></div>
-      <div><b>05</b><section><h3>Sequências de Stories</h3><p>O cartão KAST em uso na viagem, com link para o app.</p></section></div>
+      <div><b>25</b><section><h3>Episódios no YouTube</h3><p>Cinco por etapa, da preparação do carro à análise da corrida.</p></section></div>
+      <div><b>50</b><section><h3>Reels no Instagram</h3><p>Dez por etapa, com a pintura, os bastidores e os melhores momentos.</p></section></div>
+      <div><b>25</b><section><h3>Sequências de Stories</h3><p>Cinco por etapa, com o cartão KAST em uso na viagem e link para o app.</p></section></div>
       <p>A proposta inclui repostagens pela KAST durante a temporada e um relatório por etapa com alcance, visualizações e cliques.</p>
     </div>
   </section>
@@ -114,5 +128,5 @@
     <footer><span>Proposta de patrocínio · Temporada 2027</span><a href="#inicio">Voltar ao início ↑</a></footer>
   </section>
 </main>
-<dialog id="film-dialog" aria-label="Filme da KAST em Interlagos"><div class="film-bar"><b>KAST em Interlagos</b><button type="button" data-film-close aria-label="Fechar filme">Fechar ×</button></div><video id="brand-film" data-src="/kast/assets/filme-kast.mp4" poster="/kast/assets/hero.webp" controls playsinline preload="none" aria-label="Filme-conceito do Porsche e do lounge KAST em Interlagos">Seu navegador não oferece reprodução de vídeo.</video></dialog>
+<dialog id="film-dialog" aria-label="Filme da KAST em Interlagos"><div class="film-bar"><b>KAST em Interlagos · Pintura branca</b><button type="button" data-film-close aria-label="Fechar filme">Fechar ×</button></div><video id="brand-film" data-src="/kast/assets/filme-kast.mp4" controls playsinline preload="none" aria-label="Filme-conceito do Porsche com pintura branca e do lounge KAST em Interlagos">Seu navegador não oferece reprodução de vídeo.</video></dialog>
 </body></html>

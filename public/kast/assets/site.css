@@ -49,7 +49,7 @@ em{font-style:normal;opacity:.5;margin:0 .45em}
 .show-stage{isolation:isolate;overflow:hidden;position:relative;height:clamp(340px,40vw,680px);margin-top:clamp(25px,3vw,58px);background:#cbcbc9}
 .car-studio,.car-studio>img{position:absolute;inset:0;width:100%;height:100%}
 .car-studio>img{object-fit:cover;object-position:center 70%;transition:opacity .48s,transform .9s var(--ease)}
-.car-studio .hood{opacity:0;object-position:center 52%}.showroom[data-angle="hood"] .hood{opacity:1}.showroom[data-angle="hood"] .profile{opacity:0;transform:scale(1.06)}
+.car-studio .hood{object-position:center 52%}.car-studio .hood,.car-studio .white-profile{opacity:0}.showroom[data-angle="hood"] .hood,.showroom[data-paint="white"] .white-profile{opacity:1}.showroom[data-angle="hood"] .profile,.showroom[data-paint="white"] .profile{opacity:0;transform:scale(1.04)}
 .studio-plaque{position:absolute;left:2.5%;top:6.2%;z-index:3;pointer-events:none;display:flex;flex-direction:column;color:var(--ink)}
 .studio-plaque span{font:600 clamp(32px,4vw,70px)/.9 Barlow,Arial,sans-serif;letter-spacing:-.035em}
 .studio-plaque small{margin-top:7px;font-size:clamp(9px,.68vw,13px);letter-spacing:.13em;font-weight:650}
@@ -57,10 +57,15 @@ em{font-style:normal;opacity:.5;margin:0 .45em}
 .show-controls button{background:transparent;border:0;color:inherit;padding:10px clamp(11px,1.1vw,21px);border-radius:2px;font-size:clamp(12px,1vw,17px);font-weight:550}
 .show-controls button:hover{background:#3a413c}.show-controls button[aria-pressed=true]{background:#f6f6f2;color:var(--ink)}.show-controls button span{color:#32a789}
 .image-legend{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;font-size:clamp(11px,.83vw,15px);line-height:1.4;color:#5b5e59}
+.paint-switch{border:0;border-bottom:1px solid currentColor;background:transparent;padding:7px 0;color:var(--green);font-weight:650}
+.paint-switch:hover,.paint-switch[aria-pressed=true]{color:var(--ink)}.paint-switch[aria-pressed=true]::before{content:"✓";margin-right:.45em}
 .connection{padding:var(--space) var(--gutter);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
 .connection h2,.close h2{margin:clamp(18px,1.9vw,33px) 0}
 .connection-text>p:not(.kicker),.driver-copy>p:not(.kicker),.guest-copy>p:not(.kicker):not(.note),.close-copy>p:not(.kicker),.season-copy>p:not(.kicker){font-size:clamp(17px,1.45vw,27px);line-height:1.45;max-width:35em}
 .connection-text>p:not(.kicker),.close-copy>p:not(.kicker){color:#d4d9d5}
+.connection-stops{padding:0;margin:clamp(22px,2.4vw,40px) 0 0;list-style:none;border-bottom:1px solid #ffffff3d}
+.connection-stops a{display:grid;grid-template-columns:minmax(88px,.67fr) 1.8fr auto;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid #ffffff3d;font-size:clamp(13px,1.02vw,18px);line-height:1.4}
+.connection-stops span{color:#d2d6d3}.connection-stops i{font-style:normal;color:var(--mint)}.connection-stops a:hover b{text-decoration:underline;text-underline-offset:3px}
 .text-link{display:inline-flex;gap:18px;align-items:center;padding-bottom:6px;border-bottom:1px solid currentColor;font-size:clamp(14px,1.14vw,21px);font-weight:600;margin-top:clamp(18px,2.3vw,38px)}
 .dark .text-link:hover{color:var(--mint)}
 .card-display{position:relative;isolation:isolate;background:radial-gradient(ellipse at 38% 23%,#f0f0e9,#d1d7ce 58%,#aab5ae);color:var(--ink);min-height:clamp(350px,34vw,620px);display:grid;place-items:center}
@@ -68,10 +73,12 @@ em{font-style:normal;opacity:.5;margin:0 .45em}
 .card-holder>img{width:100%;height:100%;object-fit:contain}
 .card-caption{position:absolute;bottom:5%;left:6%;right:6%;border-top:1px solid #7e8a82;padding-top:11px;display:flex;justify-content:space-between;font-size:clamp(11px,.85vw,16px)}
 .driver{padding:var(--space) var(--gutter) clamp(35px,4.2vw,90px);display:grid;grid-template-columns:.93fr 1fr;align-items:center;gap:8vw}
-.driver figure img{height:clamp(370px,37vw,680px);object-fit:cover;object-position:55% 38%}
+.driver figure img{aspect-ratio:4/5;height:auto;object-fit:contain;background:#e2e3de}
 .driver figcaption{font-size:12px;color:#51594f;margin-top:10px}.driver-copy h2{font-size:clamp(63px,7.6vw,138px);line-height:.9}
 .driver-copy .standfirst{margin:clamp(19px,1.6vw,32px) 0 12px;font-weight:550;letter-spacing:-.01em}
 .driver-copy>p:not(.kicker):not(.standfirst){font-size:clamp(15px,1.2vw,23px);color:#485045}
+.driver-copy>p+p:not(.standfirst){margin-top:12px}.driver-copy cite{font-style:normal}.driver-sources{margin-top:16px;color:var(--green);font-size:clamp(12px,.95vw,16px);line-height:1.5}
+.driver-sources summary{width:fit-content;cursor:pointer;font-weight:650}.driver-sources summary:focus-visible{outline:3px solid #1eb796;outline-offset:4px}.driver-sources ul{padding-left:18px;margin:8px 0}.driver-sources a{text-decoration:underline;text-underline-offset:2px}
 .partner-list{border-top:1px solid #c3c8c0;margin-top:clamp(20px,2.2vw,40px);padding-top:17px;display:grid;gap:7px}
 .partner-list small,.note{font-size:clamp(12px,.92vw,17px);line-height:1.45;color:#4c554c}
 .partner-list b{font-size:clamp(16px,1.35vw,25px);line-height:1.45}
@@ -96,8 +103,8 @@ em{font-style:normal;opacity:.5;margin:0 .45em}
 .season-copy>p:not(.kicker){color:#e0e6e0}.car-spec{border-top:1px solid #ffffff55;display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px;margin-top:clamp(23px,3vw,54px);padding-top:15px}
 .car-spec b{font-size:clamp(18px,1.55vw,29px)}.car-spec span{font-size:clamp(13px,1.05vw,19px);color:#d0dcd4}
 .content{display:grid;grid-template-columns:1fr .98fr;align-items:center;gap:7.5vw;padding:var(--space) var(--gutter)}
-.content-image{height:clamp(150px,15vw,270px);margin-top:clamp(24px,2.3vw,45px);overflow:hidden}
-.content-image img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.content-image{max-width:34rem;margin-top:clamp(24px,2.3vw,45px)}
+.content-image img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}.content-image figcaption{font-size:12px;color:#51594f;margin-top:10px}
 .deliverables>div{display:grid;grid-template-columns:clamp(54px,5.4vw,100px) 1fr;gap:1vw;align-items:baseline;padding:clamp(16px,1.5vw,28px) 0;border-top:1px solid #9da79f}
 .deliverables>div>b{font-size:clamp(40px,4.4vw,80px);line-height:1;letter-spacing:-.03em}
 .deliverables h3{font-size:clamp(20px,1.9vw,34px);line-height:1.16}
@@ -162,7 +169,7 @@ em{font-style:normal;opacity:.5;margin:0 .45em}
  .connection{padding:54px var(--gutter)}
  .connection-text>p:not(.kicker),.driver-copy>p:not(.kicker),.guest-copy>p:not(.kicker):not(.note),.close-copy>p:not(.kicker),.season-copy>p:not(.kicker){font-size:16px}
  .card-display{min-height:0;aspect-ratio:1.48}
- .driver{padding:52px var(--gutter) 24px;gap:20px}.driver figure img{height:min(75vw,350px);object-position:50% 36%}.driver-copy h2{font-size:clamp(58px,14vw,78px)}
+ .driver{padding:52px var(--gutter) 24px;gap:20px}.driver-copy h2{font-size:clamp(58px,14vw,78px)}
  .driver-copy .kicker,.content-head .kicker,.guest-copy .kicker{margin-bottom:14px}
  .driver-copy .standfirst{font-size:18px;margin-top:16px}.driver-copy>p:not(.kicker):not(.standfirst){font-size:15px}
  .audience{padding:32px var(--gutter) 54px}.audience-head h2{font-size:33px}
@@ -174,7 +181,7 @@ em{font-style:normal;opacity:.5;margin:0 .45em}
  .season{min-height:510px;align-items:flex-start;padding:48px var(--gutter) 165px}
  .season-copy{width:100%}.season-copy h2{font-size:clamp(54px,13vw,76px);margin:15px 0}.season-copy>p:not(.kicker){max-width:27em}
  .season>img{object-position:73% bottom}.season-shade{background:linear-gradient(180deg,#07130feb 12%,#081510e8 36%,#071812a8 68%,#0b181830)}
- .car-spec{max-width:90%;margin-top:16px}.content{padding:52px var(--gutter);gap:22px}.content-image{height:clamp(139px,43vw,200px);margin-top:18px}
+ .car-spec{max-width:90%;margin-top:16px}.content{padding:52px var(--gutter);gap:22px}.content-image{margin-top:18px}
  .deliverables>div{grid-template-columns:55px 1fr;gap:8px;padding:13px 0}.deliverables>div>b{font-size:40px}
  .guests{gap:0}.club-shot{min-height:0;height:54vw;max-height:300px}.guest-copy{padding:33px var(--gutter) 45px}.guest-copy h2{font-size:clamp(39px,9.5vw,64px)}
  .investment{padding:51px var(--gutter)}.investment h2{font-size:clamp(60px,16.5vw,110px);margin:16px 0}.split{height:6px}

@@ -14,6 +14,8 @@
     const filmClose = filmDialog?.querySelector("[data-film-close]");
     const showroom = document.querySelector(".showroom");
     const views = Array.from(showroom?.querySelectorAll("[data-view]") || []);
+    const paintSwitch = showroom?.querySelector("[data-white-paint]");
+    const carImages = Array.from(showroom?.querySelectorAll("[data-car-image]") || []);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const navigation = Array.from(header?.querySelectorAll('a[href^="#"]') || []);
     const root = document.documentElement;
@@ -151,8 +153,13 @@
       });
     }
 
-    function showAngle(angle) {
+    function showAngle(angle, white = false) {
       showroom.dataset.angle = angle;
+      showroom.dataset.paint = white ? "white" : "black";
+      paintSwitch?.setAttribute("aria-pressed", String(white));
+      for (const image of carImages) {
+        image.setAttribute("aria-hidden", String(image.dataset.carImage !== (white ? "white" : angle)));
+      }
       for (const button of views) {
         button.setAttribute("aria-pressed", String(button.dataset.view === angle));
       }
@@ -160,9 +167,14 @@
 
     if (showroom) {
       showAngle(showroom.dataset.angle === "hood" ? "hood" : "profile");
+      if (paintSwitch) {
+        paintSwitch.hidden = false;
+        paintSwitch.addEventListener("click", () => showAngle("profile", showroom.dataset.paint !== "white"));
+      }
       for (const button of views) {
         button.addEventListener("click", () => {
-          showAngle(button.dataset.view === "hood" ? "hood" : "profile");
+          const angle = button.dataset.view === "hood" ? "hood" : "profile";
+          showAngle(angle, angle === "profile" && showroom.dataset.paint === "white");
         });
       }
     }
