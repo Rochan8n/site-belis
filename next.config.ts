@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [{ source: "/kast", destination: "/kast/index.html" }];
+  },
   reactCompiler: true,
   // Keep build-time page generation within the project's process budget.
   experimental: { cpus: 1 },

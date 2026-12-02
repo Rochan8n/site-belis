@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Prebuilt Three.js bundle used by the KAST product viewer.
+    "public/kast/assets/kast-card.js",
   ]),
 ]);
 
