@@ -13,8 +13,6 @@
     const film = document.getElementById("brand-film");
     const filmClose = filmDialog?.querySelector("[data-film-close]");
     const showroom = document.querySelector(".showroom");
-    const scene = document.getElementById("pass-scene");
-    const passButton = showroom?.querySelector("[data-pass]");
     const views = Array.from(showroom?.querySelectorAll("[data-view]") || []);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const navigation = Array.from(header?.querySelectorAll('a[href^="#"]') || []);
@@ -25,8 +23,6 @@
     let cardNear = false;
     let cardRequested = false;
     let cardActive = null;
-    let passRound = 0;
-    let passTimer = 0;
     let menuOpen = false;
     let filmTrigger = null;
 
@@ -155,39 +151,10 @@
       });
     }
 
-    function showAngle(angle, running = false) {
-      if (!showroom) return;
+    function showAngle(angle) {
       showroom.dataset.angle = angle;
       for (const button of views) {
-        button.setAttribute("aria-pressed", String(!running && button.dataset.view === angle));
-      }
-      passButton?.setAttribute("aria-pressed", String(running));
-    }
-
-    function stopPass() {
-      passRound++;
-      clearTimeout(passTimer);
-      scene?.classList.remove("running");
-      if (showroom) showAngle(showroom.dataset.angle || "profile");
-    }
-
-    function startPass() {
-      if (!scene || !showroom) return;
-      stopPass();
-      const round = passRound;
-      void scene.offsetWidth;
-      scene.classList.add("running");
-      showAngle(showroom.dataset.angle, true);
-      const finish = () => { if (round === passRound) stopPass(); };
-      const travel = scene.querySelector(".car-pass");
-      const animations = travel?.getAnimations?.().filter(animation => {
-        const end = animation.effect?.getComputedTiming().endTime;
-        return Number.isFinite(end) && end > 0;
-      }) || [];
-      if (animations.length) {
-        Promise.allSettled(animations.map(animation => animation.finished)).then(finish);
-      } else {
-        passTimer = setTimeout(finish, motion.matches ? 1000 : 4500);
+        button.setAttribute("aria-pressed", String(button.dataset.view === angle));
       }
     }
 
@@ -195,16 +162,13 @@
       showAngle(showroom.dataset.angle === "hood" ? "hood" : "profile");
       for (const button of views) {
         button.addEventListener("click", () => {
-          stopPass();
           showAngle(button.dataset.view === "hood" ? "hood" : "profile");
         });
       }
-      passButton?.addEventListener("click", startPass);
     }
 
     function setMotionPreference() {
       root.style.scrollBehavior = motion.matches ? "auto" : "smooth";
-      if (motion.matches && scene?.classList.contains("running")) stopPass();
       updateCard();
     }
 
@@ -217,8 +181,6 @@
           updateCard();
         } else if (visible) {
           entry.target.classList.add("in-view");
-        } else if (entry.target === showroom && scene?.classList.contains("running")) {
-          stopPass();
         }
       }
     }, { threshold: [0, 0.001] });
@@ -249,10 +211,7 @@
       queueLocationUpdate();
     });
     window.addEventListener("load", queueLocationUpdate, { once: true });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && scene?.classList.contains("running")) stopPass();
-      updateCard();
-    });
+    document.addEventListener("visibilitychange", updateCard);
     motion.addEventListener("change", setMotionPreference);
     setMotionPreference();
     updateLocation();
