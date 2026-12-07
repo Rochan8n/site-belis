@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    return [{ source: "/kast", destination: "/kast/index.html" }];
+    return [
+      { source: "/kast", destination: "/kast/index.html" },
+      { source: "/ds3d", destination: "/ds3d/index.html" },
+    ];
   },
   reactCompiler: true,
   // Keep build-time page generation within the project's process budget.
